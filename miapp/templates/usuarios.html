@@ -1,0 +1,40 @@
+<h1>Usuarios registrados</h1>
+
+<p>
+  Bienvenido, {{ request.session.username }}
+  | <a href="{% url 'logout' %}">Cerrar sesión</a>
+</p>
+
+<table border="1" cellpadding="8">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Usuario</th>
+      <th>Imagen</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for u in usuarios %}
+    <tr>
+      <td>{{ u.id }}</td>
+      <td>{{ u.username }}</td>
+      <td>
+        {% if u.image_url %}
+          <img src="{{ u.image_url }}" alt="img" width="80">
+        {% else %}
+          Sin imagen
+        {% endif %}
+      </td>
+      <td>
+        <a href="{% url 'actualizar_usuario' u.id %}">Actualizar</a>
+        |
+        <a href="{% url 'eliminar_usuario' u.id %}"
+           onclick="return confirm('¿Eliminar usuario?')">
+           Eliminar
+        </a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
